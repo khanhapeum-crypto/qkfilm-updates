@@ -21,7 +21,7 @@ if (!process.versions.electron) {
     const phone = process.env.QK_PHONE === '1';
     const win = new BrowserWindow({ width: phone ? 412 : 1440, height: phone ? 860 : 840, show: false, useContentSize: true, webPreferences: { backgroundThrottling: false } });
     const errors = [];
-    win.webContents.on('console-message', (_e, level, m) => { if (level >= 2 && !/INFO: Created TensorFlow|OpenGL error checking|landmark_projection|face_landmarker_graph|reusable_pool|onnxruntime/.test(m)) { errors.push(m); console.log(`[${level}] ${m}`); } });
+    win.webContents.on('console-message', (_e, level, m) => { if (level >= 2 && !/INFO: Created TensorFlow|OpenGL error checking|landmark_projection|face_landmarker_graph|reusable_pool|onnxruntime|inference_feedback_manager/.test(m)) { errors.push(m); console.log(`[${level}] ${m}`); } });
     await win.loadURL(`${SCHEME}://app/?fresh&lang=${process.env.QK_LANG || 'vi'}${phone ? '&phone' : ''}`);
     const js = (s) => win.webContents.executeJavaScript(s, true);
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
