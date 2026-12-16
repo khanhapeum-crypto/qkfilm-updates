@@ -1,7 +1,7 @@
 name: Mac app
+run-name: Mac ${{ inputs.tag }}
+# Started by tools/publish.js while the release is still a draft: it goes public only after this has passed.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -15,12 +15,19 @@ jobs:
     timeout-minutes: 25
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v5
-      - name: Get the published package
-        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern 'update.json' --pattern 'qkfilm-*.zip'
+      - name: Get the package
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern 'update.json' --pattern 'qkfilm-*.zip' --pattern 'QKFilm-*-windows-x64.zip'
       - name: Build and test
         run: bash mac/build-mac.sh "$PWD/in"
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots/**/*.png
+          if-no-files-found: ignore
       - name: Add to the release
         run: gh release upload "$TAG" out/*.dmg --repo "$GITHUB_REPOSITORY" --clobber
