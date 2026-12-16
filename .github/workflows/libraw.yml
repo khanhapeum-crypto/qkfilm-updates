@@ -1,10 +1,10 @@
-name: LibRaw for Mac
+name: LibRaw
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  libraw:
+  mac:
     runs-on: macos-15
     timeout-minutes: 25
     steps:
@@ -12,5 +12,16 @@ jobs:
       - run: bash mac/build-libraw.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: libraw
+          name: libraw-mac
+          path: out/*
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./mac/build-libraw.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libraw-windows
           path: out/*
