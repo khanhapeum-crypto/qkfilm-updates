@@ -1,0 +1,28 @@
+name: iPhone app
+# Builds and tests the iPhone app from a source package in a draft release; the results go back into that draft.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { required: true }
+permissions:
+  contents: write
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - run: |
+          gh release download "$TAG" --pattern 'ios-src.tar.xz'
+          mkdir src out && tar -xJf ios-src.tar.xz -C src
+      - run: bash src/ios/tools/ci.sh src out
+      - if: always()
+        run: for f in out/*.ipa out/project.tgz; do [ -f "$f" ] && gh release upload "$TAG" "$f" --clobber; done; true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: "out/shots/*.png", if-no-files-found: ignore }
+      - if: failure()
+        run: tail -60 out/camera.txt || true
