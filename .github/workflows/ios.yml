@@ -20,7 +20,7 @@ jobs:
           mkdir src out && tar -xJf ios-src.tar.xz -C src
       - run: bash src/ios/tools/ci.sh src out
       - if: always()
-        run: for f in out/*.ipa out/project.tgz; do [ -f "$f" ] && gh release upload "$TAG" "$f" --clobber; done; true
+        run: for f in out/*.ipa out/*.sh; do [ -f "$f" ] && gh release upload "$TAG" "$f" --clobber; done; true
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: shots, path: "out/shots/*.png", if-no-files-found: ignore }
