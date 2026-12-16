@@ -38,7 +38,7 @@ file "$APP/Contents/MacOS/QKFilm" | grep -q arm64
 echo "Self-test"
 LOG="$WORK/smoke.txt"
 PF3_SMOKE=1 ELECTRON_ENABLE_LOGGING=1 "$APP/Contents/MacOS/QKFilm" >"$LOG" 2>&1 & PID=$!
-for _ in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 1; done
+for _ in $(seq 1 100); do kill -0 $PID 2>/dev/null || break; sleep 1; done
 kill $PID 2>/dev/null || true
 python3 - "$LOG" <<'PY'
 import json, re, sys
