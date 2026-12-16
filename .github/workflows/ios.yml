@@ -25,5 +25,8 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: shots, path: "out/shots/*.png", if-no-files-found: ignore }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: crash, path: out/crash/*.ips, if-no-files-found: ignore }
       - if: failure()
         run: tail -60 out/camera.txt || true
