@@ -77,7 +77,7 @@ for u in urls:
     m = re.search(r'EOS (R\w*(?: Mark II+| V)?)', u.replace('%20', ' '))
     if m: picked.setdefault(m.group(1), u)
 print('cameras:', sorted(picked))
-for cam in [c for c in ('R6 V', 'R6 Mark III', 'R5 Mark II', 'R6 Mark II', 'R50 V', 'R6', 'R5', 'R8') if c in picked][:3]:
+for cam in [c for c in ('R6 V', 'R6 Mark III', 'R50 V', 'R5 Mark II', 'R6 Mark II', 'R6', 'R5', 'R8') if c in picked][:4]:
     data = get(picked[cam].replace(' ', '%20')); name = cam.replace(' ', '-') + '.CR3'
     open(os.path.join(out, name), 'wb').write(data); print(name, len(data))
 PY
