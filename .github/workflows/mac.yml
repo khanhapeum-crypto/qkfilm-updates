@@ -17,7 +17,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Get the published package
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern 'update.json' --pattern 'qkfilm-*.zip'
       - name: Build and test
