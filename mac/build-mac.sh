@@ -59,7 +59,11 @@ PY
 
 PLAIN="$WORK/Plain.app/Contents/MacOS/Electron"; export QK_ROOT="$RES/app"
 echo "Photo editor: open, film roll, skin, export"
-limit 300 "$PLAIN" "$HERE/try-studio.js" "$SHOTS/editor" "$RES/app/app/studio/sample.jpg"
+python3 - "$RES/app/app/js/sample-photos.js" "$WORK/portrait.jpg" <<'PY'
+import base64, re, sys # a portrait facing the camera, from the app's own sample photos
+open(sys.argv[2], 'wb').write(base64.b64decode(re.findall(r'data:image/jpeg;base64,([A-Za-z0-9+/=]+)', open(sys.argv[1], encoding='utf8').read())[4]))
+PY
+limit 300 "$PLAIN" "$HERE/try-studio.js" "$SHOTS/editor" "$WORK/portrait.jpg"
 
 # Canon RAW files from raw.pixls.us (CC0). Reported only: the site may be down, and new cameras depend on the macOS version.
 echo "Canon RAW"
