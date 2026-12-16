@@ -86,6 +86,8 @@ for f in "$WORK"/raw/*.CR3; do
   limit 300 "$PLAIN" "$HERE/try-studio.js" "$SHOTS/raw" "$f" || echo "RAW CHECK FAILED: $(basename "$f")"
 done
 
+chmod +x "$RES/app/studio-bin/libraw/mac/"* # the editor also does this itself after an update
+
 # The finished app the way a person starts it
 open "$APP" && sleep 20 && screencapture -x "$SHOTS/desktop.png" || echo "no desktop picture"
 pgrep -x QKFilm >/dev/null && echo "app is running" || { echo "app did not stay open"; exit 1; }
