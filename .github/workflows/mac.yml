@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Get the published package
-        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern 'update.json' --pattern 'pf3-studio-*.zip'
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern 'update.json' --pattern 'qkfilm-*.zip'
       - name: Build and test
         run: bash mac/build-mac.sh "$PWD/in"
       - name: Add to the release
