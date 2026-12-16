@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       tag: { required: true }
+      runner: { default: xcode-27 } # what people get from the App Store today; macos-15 has the older Xcode 16
 permissions:
   contents: write
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
