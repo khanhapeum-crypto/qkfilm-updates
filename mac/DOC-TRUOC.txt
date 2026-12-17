@@ -5,7 +5,7 @@ QKFILM CHO MAC (chip Apple M1 trở lên)
 3. Vào System Settings → Privacy & Security, kéo xuống, bấm "Open Anyway" ở dòng QKFilm.
 4. Mở lại app. Từ lần sau không bị hỏi nữa, và app tự cập nhật khi có mạng.
 
-Trên Mac chưa có tính năng tự xuất .PF3 (phần đó cần bản Windows). Các cuộn phim có sẵn file .pf3/.pf2 vẫn dùng bình thường.
+Muốn dùng chung preset và look với máy Windows: mở Cài đặt thư viện chung trong app, chọn cùng một thư mục iCloud Drive hoặc OneDrive trên cả hai máy.
 
 
 QKFILM FOR MAC (Apple silicon, M1 or later)
@@ -15,4 +15,4 @@ QKFILM FOR MAC (Apple silicon, M1 or later)
 3. Go to System Settings → Privacy & Security, scroll down and click "Open Anyway" next to QKFilm.
 4. Open the app again. You will not be asked again, and the app updates itself when online.
 
-Exporting your own .PF3 is not available on the Mac (it needs the Windows version). Film rolls that come with a .pf3/.pf2 file work as usual.
+To share presets and looks with a Windows computer, choose the same iCloud Drive or OneDrive folder as the shared library in the app on both.
