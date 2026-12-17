@@ -52,12 +52,15 @@ t = open(sys.argv[1], errors='replace').read()
 r = re.search(r'SMOKE_REPORT (.*)', t); e = re.search(r'SMOKE_CONSOLE_ERRORS (.*)', t)
 if not r or not e: sys.exit('no self-test report:\n' + t[-3000:])
 d = json.loads(r.group(1)); errs = json.loads(e.group(1))
-ok = d['ready'] and d['badLuts'] == 0 and d['filmLuts'] == d['films'] and not d['englishLeftovers'] and not errs
-print('films', d['films'], 'ready', d['ready'], 'errors', errs)
+ok = d['ready'] and d['badLuts'] == 0 and d['filmLuts'] == d['films'] and d['cameraFiles'] == d['films'] and d['lookTrip'] and not d['englishLeftovers'] and not errs
+print('films', d['films'], 'Picture Style files', d['cameraFiles'], 'ready', d['ready'], 'errors', errs)
 sys.exit(0 if ok else 'self-test failed')
 PY
 
 PLAIN="$WORK/Plain.app/Contents/MacOS/Electron"; export QK_ROOT="$RES/app"
+echo "Picture Style files, shared library and camera detection on this macOS"
+ditto "$RES/app" "$WORK/check"; mkdir -p "$WORK/check/tools"; cp "$HERE"/tests/*.js "$WORK/check/tools/"
+for t in test-pf3-file test-library test-camera-detect; do ELECTRON_RUN_AS_NODE=1 limit 300 "$PLAIN" "$WORK/check/tools/$t.js"; done
 echo "Photo editor: open, film roll, skin, export"
 python3 - "$RES/app/app/js/sample-photos.js" "$WORK/portrait.jpg" <<'PY'
 import base64, re, sys # a portrait facing the camera, from the app's own sample photos
